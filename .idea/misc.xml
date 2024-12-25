@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Black">
+    <option name="sdkName" value="Python 3.12 (RL_Environment_example)" />
+  </component>
+  <component name="GitLabDefaultAccount">
+    <option name="defaultAccountId" value="41ece9c6-8ea2-47bc-8f1b-a97326cd082b" />
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12 (RL_Environment_example)" project-jdk-type="Python SDK" />
+</project>
