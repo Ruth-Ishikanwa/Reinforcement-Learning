@@ -6,5 +6,5 @@
   <component name="GitLabDefaultAccount">
     <option name="defaultAccountId" value="41ece9c6-8ea2-47bc-8f1b-a97326cd082b" />
   </component>
-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12 (RL_Environment_example)" project-jdk-type="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12 (reinforcement)" project-jdk-type="Python SDK" />
 </project>

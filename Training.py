@@ -1,6 +1,8 @@
 from stable_baselines3 import DQN, PPO
 from stable_baselines3.common.callbacks import CheckpointCallback
 from HighwayEnvCustomReward import HighwayEnvFastCustomReward
+from HighwayEnvCustomRewardV2 import HighwayEnvFastCustomRewardV2
+from HighwayEnvCustomRewardV3 import HighwayEnvFastCustomRewardV3
 
 
 def train_model(algorithm: str, env, total_timesteps: int, log_dir: str, model_name: str):
@@ -23,11 +25,11 @@ def train_model(algorithm: str, env, total_timesteps: int, log_dir: str, model_n
 
 if __name__ == "__main__":
     # Initialize custom environment
-    env = HighwayEnvFastCustomReward(render_mode="human")
+    env = HighwayEnvFastCustomRewardV3(render_mode="human")
     env.reset()
 
     # Train DQN model
-    train_model("DQN", env, total_timesteps=500000, log_dir="dqn_logs/", model_name="dqn_model")
+    train_model("DQN", env, total_timesteps=50000, log_dir="dqn_logs/", model_name="dqn_model")
 
     # Train PPO model
-    train_model("PPO", env, total_timesteps=500000, log_dir="ppo_logs/", model_name="ppo_model")
+    train_model("PPO", env, total_timesteps=50000, log_dir="ppo_logs/", model_name="ppo_model")
