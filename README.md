@@ -85,25 +85,8 @@ Enhance lane-switching capabilities, balance speed regulation, and reduce collis
 - The agent:
   - Regulated speed more effectively than previous versions.
   - Demonstrated improved lane-changing behavior.
-  - Continued to favor the right-most lane excessively.
+  - Favored the right-most lane.
 - Collisions increased compared to V1 but decreased slightly from V2.
-
----
-
-## **Future Directions**
-1. **Encourage Safe Overtaking**
-   - Introduce explicit rewards for successful overtaking without collisions.
-   - Penalize prolonged trailing behind slower vehicles.
-
-2. **Balance Lane Preferences**
-   - Reduce bias toward the right-most lane.
-   - Consider traffic dynamics in reward design to better balance lane-switching behavior.
-
-3. **Dynamic Proximity Thresholds**
-   - Adjust safe distance calculations dynamically based on relative speeds and traffic density.
-
-4. **Debugging Tools**
-   - Add more comprehensive logging for better diagnostics of agent behavior during training.
 
 ---
 

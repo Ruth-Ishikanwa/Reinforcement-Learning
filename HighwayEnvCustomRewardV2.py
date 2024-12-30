@@ -14,7 +14,6 @@ class HighwayEnvFastCustomRewardV2(HighwayEnvFast):
 
         if self.vehicle.crashed:
             reward -= 15  # High penalty for collision
-            print("Collision detected! Penalty applied: -10")
         else:
             # Optimal speed and deviation reward
             optimal_speed = self.vehicle.MAX_SPEED * 0.75
@@ -37,14 +36,12 @@ class HighwayEnvFastCustomRewardV2(HighwayEnvFast):
                     if front_distance < 25:
                         proximity_penalty = np.exp(-front_distance / 5)
                         reward -= proximity_penalty
-                        print(f"Unsafe proximity detected: {front_distance}, Penalty: {proximity_penalty}")
 
                     # Relative speed penalty when too close (discourage dangerous overtaking)
                     relative_speed = self.vehicle.speed - other_vehicle.speed
                     if front_distance < 25 and relative_speed > 0:
                         relative_speed_penalty = (25 - front_distance) * relative_speed / 100
                         reward -= relative_speed_penalty
-                        print(f"Relative speed penalty: {relative_speed_penalty}")
 
             # Speeding up when there's no car in front (clear road reward)
             clear_road = True
@@ -63,12 +60,10 @@ class HighwayEnvFastCustomRewardV2(HighwayEnvFast):
                 # Reward for speeding up when there's no vehicle in front
                 speed_reward = 2.0 * np.exp(-speed_deviation / 5)
                 reward += speed_reward
-                print(f"Clear road detected, speeding up: {speed_reward}")
 
             # If there's no car and the agent is too slow, penalize it for not going faster
             if clear_road and self.vehicle.speed < optimal_speed:
                 reward -= 1.0  # Small penalty for not speeding up on clear road
-                print(f"Clear road, but agent is too slow. Penalty applied: -1.0")
 
         # Normalize reward to prevent instability
         reward = max(-10, min(reward, 10))

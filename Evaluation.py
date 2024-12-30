@@ -3,6 +3,7 @@ from stable_baselines3 import DQN, PPO
 
 from HighwayEnvCustomRewardV2 import HighwayEnvFastCustomRewardV2
 from HighwayEnvCustomRewardV3 import HighwayEnvFastCustomRewardV3
+from HighwayEnvCustomRewardV1 import HighwayEnvFastCustomRewardV1
 
 
 def evaluate_model(model, env, episodes=5):
@@ -22,7 +23,7 @@ def evaluate_model(model, env, episodes=5):
 
 if __name__ == "__main__":
     # Initialize environment with visuals for evaluation
-    env = HighwayEnvFastCustomRewardV3(render_mode="human")
+    env = HighwayEnvFastCustomRewardV1(render_mode="human")
     env.reset()
 
     # Load and evaluate DQN model

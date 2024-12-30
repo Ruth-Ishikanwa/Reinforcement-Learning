@@ -4,7 +4,7 @@ from highway_env import utils
 from highway_env.envs import HighwayEnvFast, HighwayEnv
 from highway_env.envs.common.action import Action
 
-class HighwayEnvFastCustomRewardV3(HighwayEnv):
+class HighwayEnvFastCustomRewardV3(HighwayEnvFast):
     def __init__(self, render_mode=None, **kwargs):
         super().__init__(**kwargs)
         self.render_mode = render_mode
